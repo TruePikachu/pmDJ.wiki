@@ -1,2 +1,2 @@
 # File Formats
-* [[SMD_Format|.smd]]
+* [[.smd|SMD_Format]]
