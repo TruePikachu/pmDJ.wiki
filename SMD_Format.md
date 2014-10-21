@@ -133,9 +133,9 @@ Opcode: `0x92 uu`
 Waits for the amount of time specified by the single-byte parameter.
 
 ### WAIT_2BYTE
-Opcode: `0x93 hh ll`
+Opcode: `0x93 ll hh`
 
-Waits for the amount of time specified by the two-byte parameter. The MSB is first, followed by the LSB.
+Waits for the amount of time specified by the two-byte parameter. The LSB is first, followed by the MSB.
 
 ### TRACK_END
 Opcode: `0x98`
