@@ -121,7 +121,7 @@ OPCODE | Delay (ticks) | Musical
 `8A` | 9 | 1/32 dotted
 `8B` | 8 | 1/16 triplet
 `8C` | 6 | 1/32 note
-`8D` | 4 | 1/64 triplet
+`8D` | 4 | 1/32 triplet
 `8E` | 3 | 1/64 note
 `8F` | 2 | 1/64 triplet
 
