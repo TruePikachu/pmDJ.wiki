@@ -52,13 +52,14 @@ A track is composed of a series of events, which is composed of a stream of byte
 ### NOTE_PLAY
 Opcode: `0x00`..`0x7F`
 
-This command plays a note. There are three different forms of the command:
+This command plays a note. There are four different forms of the command:
 
-Form | OPCODE | OP+1 | OP+2 | OP+3
----- | ------ | ---- | ---- | ----
-2-byte | *Velocity* | *KeyFlag* | |
-3-byte | *Velocity* | *KeyFlag* | *Length* |
-4-byte | *Velocity* | *KeyFlag* | *LengthMSB* | *LengthLSB*
+Form | OPCODE | OP+1 | OP+2 | OP+3 | OP+4
+---- | ------ | ---- | ---- | ---- | ----
+2-byte | *Velocity* | *KeyFlag* | | |
+3-byte | *Velocity* | *KeyFlag* | *Length* | |
+4-byte | *Velocity* | *KeyFlag* | *LengthMSB* | *LengthLSB* |
+5-byte | *Velocity* | *KeyFlag* | *LengthMSB* | *LengthMidB* | *LengthLSB*
 
 The *Velocity* parameter, which ranges from `0x00`..`0x7F`, is the opcode itself.
 *KeyFlag* indicates flags to use, and the key the note applies to
@@ -68,6 +69,7 @@ The *Velocity* parameter, which ranges from `0x00`..`0x7F`, is the opcode itself
 `0x00` | Use the length of the previous note (2-byte form)
 `0x40` | Use the provided length (3-byte form)
 `0x80` | Use the provided length (4-byte form)
+`0xC0` | Use the provided length (5-byte form)
 
 `KeyFlag & 0x30` | Meaning
 ---------------- | -------
@@ -90,6 +92,12 @@ The *Velocity* parameter, which ranges from `0x00`..`0x7F`, is the opcode itself
 `0x09` | A
 `0x0A` | A#
 `0x0B` | B
+`0x0C` | C, +1 Oct, *
+`0x0D` | C#, +1 Oct, *
+`0x0E` | D, +1 Oct, *
+`0x0F` | D#, +1 Oct, *
+
+*) These usually do not occur but they technically work. These "higher keys" don't affect the octave to use for new notes.
 
 The *Length* parameter (optional) specifies the length of time the note should play for, in 1/48 beat ticks. It can be specified in either one or two bytes
 
@@ -113,9 +121,9 @@ OPCODE | Delay (ticks) | Musical
 `8A` | 9 | 1/32 dotted
 `8B` | 8 | 1/16 triplet
 `8C` | 6 | 1/32 note
-`8D` | 4 | 1/64 dotted?
-`8E` | 3 | 1/32 triplet?
-`8F` | 2 | 1/64 note?
+`8D` | 4 | 1/64 triplet
+`8E` | 3 | 1/64 note
+`8F` | 2 | 1/64 triplet
 
 ### WAIT_AGAIN
 Opcode: `0x90`
@@ -140,7 +148,7 @@ Waits for the amount of time specified by the two-byte parameter. The LSB is fir
 ### TRACK_END
 Opcode: `0x98`
 
-Marks the end of a track. Useful as an indicator to jump to the LOOP_POINT.
+Marks the end of a track. Useful as an indicator to jump to the LOOP_POINT. Ends the playback if no LOOP_POINT was previously set. Is to be set for all tracks individually.
 
 ### LOOP_POINT
 Opcode: `0x99`
@@ -201,13 +209,31 @@ Opcode | Add Bytes | Name
 `0x93` | 2 | `WAIT_2BYTE`
 `0x98` | 0 | `TRACK_END`
 `0x99` | 0 | `LOOP_POINT`
+`0x9C` | 1 | `UNK_9C`
+`0x9D` | 0 | `UNK_9D`
 `0xA0` | 1 | `SET_OCTAVE`
 `0xA4` | 1 | `SET_TEMPO`
+`0xA8` | 2 | `UNK_A8`
 `0xA9` | 1 | `UNK_A9`
 `0xAA` | 1 | `UNK_AA`
 `0xAC` | 1 | `SET_SAMPLE`
+`0xB2` | 1 | `UNK_B2`
+`0xB4` | 2 | `UNK_B4`
+`0xB5` | 1 | `UNK_B5`
 `0xBE` | 1 | `SET_MODU`
+`0xBF` | 1 | `UNK_BF`
+`0xC0` | 0 | `UNK_C0`
+`0xD0` | 1 | `UNK_D0`
+`0xD1` | 1 | `UNK_D1`
+`0xD2` | 1 | `UNK_D2`
+`0xD4` | 3 | `UNK_D4`
+`0xD6` | 2 | `UNK_D6`
 `0xD7` | 2 | `SET_BEND`
+`0xDB` | 1 | `UNK_DB`
+`0xDC` | 5 | `UNK_DC`
 `0xE0` | 1 | `SET_VOLUME`
+`0xE2` | 3 | `UNK_E2`
 `0xE3` | 1 | `SET_XPRESS`
 `0xE8` | 1 | `SET_PAN`
+`0xEA` | 3 | `UNK_EA`
+`0xF6` | 2 | `UNK_F6`
